@@ -1059,14 +1059,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 .save(recipeOutput);
     }
 
+    /**
+     * Vanilla's own blasting and smoking time from 26.3, where the blast furnace and smoker cook twice as fast
+     * as the recipe says ({@code cooking/speed_default}); the 100 of the versions before cooked in half of iron's time.
+     */
+    static final int FAST_COOKING_TIME = 200;
+
     protected void oreSmeltingRecipes(@NotNull RecipeOutput recipeOutput, @NotNull ItemLike material, @NotNull ItemLike result, float experience) {
         smelting(recipeOutput, RecipeCategory.MISC, material, result, experience, 200);
-        blasting(recipeOutput, RecipeCategory.MISC, material, result, experience, 100); // Smoking is twice as fast
+        blasting(recipeOutput, RecipeCategory.MISC, material, result, experience, FAST_COOKING_TIME);
     }
 
     protected void foodCookingRecipes(@NotNull RecipeOutput recipeOutput, @NotNull ItemLike material, @NotNull ItemLike result, float experience) {
         smelting(recipeOutput, RecipeCategory.FOOD, material, result, experience, 200);
-        smoking(recipeOutput, RecipeCategory.FOOD, material, result, experience, 100); // Smoking is twice as fast
+        smoking(recipeOutput, RecipeCategory.FOOD, material, result, experience, FAST_COOKING_TIME);
         campfireCooking(recipeOutput, RecipeCategory.FOOD, material, result, experience, 600); // Campfire cooking takes three times longer
     }
 
