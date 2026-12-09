@@ -35,6 +35,10 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -335,5 +339,18 @@ public final class TestCompat {
     /** Lets {@code entity} be hurt again at once. From 26.3 a living entity's hurt cooldown is its own damageCooldownTime, apart from invulnerableTime. */
     public static void resetDamageCooldown(LivingEntity entity) {
         entity.invulnerableTime = 0;
+    }
+
+    /** What {@code state} drops at {@code pos}, broken by nothing. 26.4 asks for the breaker and its tool too. */
+    public static List<ItemStack> drops(BlockState state, ServerLevel level, BlockPos pos) {
+        return Block.getDrops(state, level, pos, null);
+    }
+
+    /**
+     * What a dispenser does with {@code stack}, answering what is left of it. From 26.4 that is the behaviours the item's
+     * dispense_behavior component names, data in the world's registries, tried in turn.
+     */
+    public static ItemStack dispense(BlockSource source, ItemStack stack) {
+        return DispenserBlock.DISPENSER_REGISTRY.get(stack.getItem()).dispense(source, stack);
     }
 }
