@@ -188,12 +188,12 @@ public final class SilverMaterialGameTest {
 
         helper.setBlock(target, ModBlocks.SILVER_BLOCK.get());
         ItemStack off = TestSettings.with("enable_silver_oxidation", false,
-                () -> DispenserBlock.DISPENSER_REGISTRY.get(Items.HONEYCOMB).dispense(source, new ItemStack(Items.HONEYCOMB)));
+                () -> TestCompat.dispense(source, new ItemStack(Items.HONEYCOMB)));
         if (!helper.getBlockState(target).is(ModBlocks.SILVER_BLOCK.get()) || off.isEmpty()) {
             problems.add("with the option off it made " + helper.getBlockState(target).getBlock() + " and kept " + off);
         }
 
-        ItemStack on = DispenserBlock.DISPENSER_REGISTRY.get(Items.HONEYCOMB).dispense(source, new ItemStack(Items.HONEYCOMB));
+        ItemStack on = TestCompat.dispense(source, new ItemStack(Items.HONEYCOMB));
         if (!helper.getBlockState(target).is(ModBlocks.WAXED_SILVER_BLOCK.get()) || !on.isEmpty()) {
             problems.add("with the option on it made " + helper.getBlockState(target).getBlock() + " and kept " + on);
         }

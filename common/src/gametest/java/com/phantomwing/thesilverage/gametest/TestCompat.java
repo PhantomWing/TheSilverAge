@@ -4,6 +4,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.BlockSourceImpl;
 import net.minecraft.core.Holder;
@@ -435,5 +438,18 @@ public final class TestCompat {
     /** The holder of {@code material} in the trim material registry. */
     public static Holder<TrimMaterial> trimMaterial(ServerLevel level, ResourceKey<TrimMaterial> material) {
         return level.registryAccess().registryOrThrow(Registries.TRIM_MATERIAL).getHolderOrThrow(material);
+    }
+
+    /** What {@code state} drops at {@code pos}, broken by nothing. 26.4 asks for the breaker and its tool too. */
+    public static List<ItemStack> drops(BlockState state, ServerLevel level, BlockPos pos) {
+        return Block.getDrops(state, level, pos, null);
+    }
+
+    /**
+     * What a dispenser does with {@code stack}, answering what is left of it. From 26.4 that is the behaviours the item's
+     * dispense_behavior component names, data in the world's registries, tried in turn.
+     */
+    public static ItemStack dispense(BlockSource source, ItemStack stack) {
+        return DispenserBlock.DISPENSER_REGISTRY.get(stack.getItem()).dispense(source, stack);
     }
 }
