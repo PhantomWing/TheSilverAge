@@ -1,34 +1,43 @@
 package com.phantomwing.thesilverage.neoforge.compat.farmersdelight;
 
+import com.phantomwing.thesilverage.TheSilverAge;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 
-/**
- * Silver Knife when Farmer's Delight is present: a real FD {@link KnifeItem}, so
- * it gains the Cutting Board {@code KNIFE_DIG}/{@code KNIFE_HARVEST} item
- * abilities and the {@code MINEABLE_WITH_KNIFE} mining tag for free.
- *
- * <p>This class references FD types, so it is only ever classloaded when FD is
- * installed — {@code KnifePlatformImpl} guards construction behind
- * {@code isModLoaded("farmersdelight")} and otherwise builds a plain SwordItem.</p>
- */
+// FD KnifeItem subclass, only classloaded when Farmer's Delight is present. FD has no NeoForge build
+// past 1.21.1, and the unofficial ports' KnifeItem constructors differ (on 26.3 jexxme's takes the
+// properties, BuaichiZY's "26 Neo Ver" the tool material too): calling the one a port lacks throws
+// NoSuchMethodError at item registration, which stops the game, so create() calls the one it has.
 public class SilverKnifeItem extends KnifeItem {
-    public SilverKnifeItem(Item.Properties properties) {
+    private SilverKnifeItem(Item.Properties properties) {
         super(properties);
     }
 
-    /**
-     * Factory used by {@code KnifePlatformImpl} behind the {@code isModLoaded}
-     * guard. The {@code new SilverKnifeItem} (which the verifier resolves against
-     * the FD-only {@code KnifeItem} superclass) MUST live here, not inline in the
-     * caller: the JVM verifier loads classes named by a {@code new} instruction
-     * when it verifies the enclosing method, so an inline {@code new
-     * SilverKnifeItem} would force-load {@code KnifeItem} (and crash) even when FD
-     * is absent. Reached via {@code invokestatic}, this class is only loaded when
-     * the call actually executes (i.e. FD is present). Returns {@link Item} so the
-     * caller's descriptor never names this class either.
-     */
-    public static Item create(Item.Properties properties) {
-        return new SilverKnifeItem(properties);
+    private SilverKnifeItem(ToolMaterial material, Item.Properties properties) {
+        super(material, properties);
+    }
+
+    // The `new SilverKnifeItem` MUST stay here, not inline in the caller: the verifier would otherwise
+    // force-load the FD-only KnifeItem superclass even when FD is absent. Returns Item to keep it out of the caller's descriptor.
+    public static Item create(Item.Properties properties, ToolMaterial material) {
+        if (hasConstructor(Item.Properties.class)) {
+            return new SilverKnifeItem(properties);
+        }
+        if (hasConstructor(ToolMaterial.class, Item.Properties.class)) {
+            return new SilverKnifeItem(material, properties);
+        }
+        TheSilverAge.LOGGER.warn("This Farmer's Delight's knife can't be built on, so the Silver Knife is a plain knife item");
+        return new Item(properties);
+    }
+
+    // Only the constructor that is called is ever linked, so asking first is all it takes.
+    private static boolean hasConstructor(Class<?>... parameters) {
+        try {
+            KnifeItem.class.getConstructor(parameters);
+            return true;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
     }
 }
