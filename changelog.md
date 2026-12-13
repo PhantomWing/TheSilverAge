@@ -6,6 +6,7 @@
 - Fixed an error in the log on every resource reload about the Silver Grappling Hook's model when Yori3o's Grappling Hooks isn't installed
 - Fixed Silver Lanterns dropping nothing when broken without a pickaxe
 - Fixed Silver Doors dropping nothing when broken without a pickaxe
+- Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 
 ### Changes
 - Silver Bars, Chains and Lanterns now take as long to break as iron ones
