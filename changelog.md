@@ -6,6 +6,7 @@
 - Fixed Silver Lanterns dropping nothing when broken without a pickaxe
 - Fixed Silver Doors dropping nothing when broken without a pickaxe
 - Fixed silver ores, raw silver and silver gear blasting in half of iron's time in a Blast Furnace
+- Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 
 ### Changes
 - Silver Bars, Chains and Lanterns now take as long to break as iron ones

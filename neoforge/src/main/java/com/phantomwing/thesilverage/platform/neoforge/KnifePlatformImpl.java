@@ -18,7 +18,7 @@ public final class KnifePlatformImpl {
         // Use the static factory, not `new SilverKnifeItem` here: an inline `new` would make the
         // verifier load FD's KnifeItem superclass when this method is verified, crashing without FD.
         if (CommonPlatform.isModLoaded(ModIds.FARMERS_DELIGHT)) {
-            return SilverKnifeItem.create(knifeProps);
+            return SilverKnifeItem.create(knifeProps, material);
         }
         return new Item(knifeProps);
     }
