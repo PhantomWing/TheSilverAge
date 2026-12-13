@@ -6,9 +6,9 @@ import net.minecraft.world.item.ToolMaterial;
 import vectorwing.farmersdelight.common.item.KnifeItem;
 
 // FD KnifeItem subclass, only classloaded when Farmer's Delight is present. FD has no NeoForge build
-// past 1.21.1, and the unofficial ports' KnifeItem constructors differ (jexxme's takes the properties,
-// BuaichiZY's "26 Neo Ver" the tool material too): calling the one a port lacks threw NoSuchMethodError
-// at item registration (The Silver Age #21), so create() calls the one it has.
+// past 1.21.1, and the unofficial ports' KnifeItem constructors differ (on 26.3 jexxme's takes the
+// properties, BuaichiZY's "26 Neo Ver" the tool material too): calling the one a port lacks throws
+// NoSuchMethodError at item registration, which stops the game, so create() calls the one it has.
 public class SilverKnifeItem extends KnifeItem {
     private SilverKnifeItem(Item.Properties properties) {
         super(properties);
