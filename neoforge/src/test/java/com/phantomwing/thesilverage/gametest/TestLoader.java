@@ -28,4 +28,17 @@ public final class TestLoader {
             throw new IllegalArgumentException("No option " + id, e);
         }
     }
+
+    /** Sets a whole-number option by its id, as {@link #setBooleanSetting} does a boolean one. */
+    public static int setIntSetting(String id, int value) {
+        try {
+            ModConfigSpec.IntValue option = (ModConfigSpec.IntValue) Configuration.class
+                    .getField(id.toUpperCase(Locale.ROOT)).get(null);
+            int was = option.get();
+            option.set(value);
+            return was;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("No option " + id, e);
+        }
+    }
 }
