@@ -78,6 +78,18 @@ public final class CommonConfig {
      * {@link #silverThorns()}, {@link #silverFloorDamage()} and {@link #undeadAvoidSilverLight()} are all off, whatever
      * their own options say.
      */
+    /** The fewest Raw Silver a silver ore drops before Fortune, 0 to {@link com.phantomwing.thesilverage.loot.SilverOreDrops#MOST}. */
+    @ExpectPlatform
+    public static int silverOreMinDrops() {
+        throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
+    }
+
+    /** The most Raw Silver a silver ore drops before Fortune, 0 to {@link com.phantomwing.thesilverage.loot.SilverOreDrops#MOST}. */
+    @ExpectPlatform
+    public static int silverOreMaxDrops() {
+        throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
+    }
+
     @ExpectPlatform
     public static boolean silverAffectsUndead() {
         throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
