@@ -29,6 +29,14 @@ public final class CommonConfigImpl {
         return Configuration.getBooleanConfigurationValue(settingId);
     }
 
+    public static int silverOreMinDrops() {
+        return Configuration.SILVER_ORE_MIN_DROPS.get();
+    }
+
+    public static int silverOreMaxDrops() {
+        return Configuration.SILVER_ORE_MAX_DROPS.get();
+    }
+
     public static boolean silverAffectsUndead() {
         return Configuration.SILVER_AFFECTS_UNDEAD.get();
     }
