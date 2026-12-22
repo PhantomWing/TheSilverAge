@@ -31,12 +31,7 @@
               "type": "minecraft:item",
               "functions": [
                 {
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "max": 3.0,
-                    "min": 1.0
-                  },
-                  "function": "minecraft:set_count"
+                  "function": "thesilverage:silver_ore_drops"
                 },
                 {
                   "enchantment": "minecraft:fortune",

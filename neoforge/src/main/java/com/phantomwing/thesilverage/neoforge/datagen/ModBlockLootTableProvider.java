@@ -2,6 +2,7 @@ package com.phantomwing.thesilverage.neoforge.datagen;
 
 import com.phantomwing.thesilverage.block.ModBlocks;
 import com.phantomwing.thesilverage.item.ModItems;
+import com.phantomwing.thesilverage.loot.SilverOreDrops;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
@@ -16,8 +17,6 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import dev.architectury.registry.registries.RegistrySupplier;
 import org.jetbrains.annotations.NotNull;
 
@@ -260,13 +259,20 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(block.get(), (b) -> createSilverOreDrop(b, item.get()));
     }
 
-    /** Copper-style ore drop with a 1-3 count range (plus silk-touch and Fortune). */
+    /**
+     * Like vanilla {@code createOreDrop}, with as many as the
+     * {@code silver_ore_min_drops} and {@code silver_ore_max_drops} options say
+     * ({@code thesilverage:silver_ore_drops}): 1 by default, as iron's and gold's,
+     * since silver's power against the undead made 1-3 too easy to come by.
+     * Silk Touch still drops the ore block, the Fortune ore bonus still applies
+     * on top of the count, and explosion decay is preserved.
+     */
     private LootTable.Builder createSilverOreDrop(Block block, Item item) {
         HolderLookup.RegistryLookup<Enchantment> enchantments =
                 this.registries.lookupOrThrow(Registries.ENCHANTMENT);
         return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
                 LootItem.lootTableItem(item)
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                        .apply(() -> SilverOreDrops.INSTANCE)
                         .apply(ApplyBonusCount.addOreBonusCount(
                                 enchantments.getOrThrow(Enchantments.FORTUNE)))));
     }

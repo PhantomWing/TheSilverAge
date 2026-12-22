@@ -26,6 +26,14 @@ public final class CommonConfigImpl {
         return TheSilverAgeFabricConfig.getBooleanConfigurationValue(settingId);
     }
 
+    public static int silverOreMinDrops() {
+        return TheSilverAgeFabricConfig.get().oreMinDrops();
+    }
+
+    public static int silverOreMaxDrops() {
+        return TheSilverAgeFabricConfig.get().oreMaxDrops();
+    }
+
     public static boolean silverAffectsUndead() {
         return TheSilverAgeFabricConfig.getBooleanConfigurationValue(
                 TheSilverAgeFabricConfig.SILVER_AFFECTS_UNDEAD_ID);
