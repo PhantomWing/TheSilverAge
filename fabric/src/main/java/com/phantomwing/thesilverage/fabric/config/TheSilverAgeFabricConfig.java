@@ -10,6 +10,7 @@ import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.annotation.Config;
 import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -112,11 +113,11 @@ public class TheSilverAgeFabricConfig implements ConfigData {
     }
 
     public int oreMinDrops() {
-        return Math.clamp(silver_ore_min_drops, 0, SilverOreDrops.MOST);
+        return Mth.clamp(silver_ore_min_drops, 0, SilverOreDrops.MOST);
     }
 
     public int oreMaxDrops() {
-        return Math.clamp(silver_ore_max_drops, 0, SilverOreDrops.MOST);
+        return Mth.clamp(silver_ore_max_drops, 0, SilverOreDrops.MOST);
     }
 
     // Read through these rather than the fields: Mod Menu's screen saves without validating, and a NaN in the file
