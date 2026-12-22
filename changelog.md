@@ -1,5 +1,8 @@
 # 1.4.1
 
+### Additions
+- Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
+
 ### Fixes
 - Fixed the game refusing to start with Enhanced Celestials installed
 
