@@ -264,13 +264,13 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     }
 
     /**
-     * Like vanilla {@code createOreDrop} but with a count range instead of a
-     * flat 1, so silver is plentiful enough to be a viable building/crafting
-     * material (player feedback): 1-3 by default, as the
+     * Like vanilla {@code createOreDrop}, with as many as the
      * {@code silver_ore_min_drops} and {@code silver_ore_max_drops} options say
-     * ({@code thesilverage:silver_ore_drops}). Modelled 1:1 on Mojang's own
-     * {@code createCopperOreDrops}: silk-touch still drops the ore block, the
-     * Fortune ore bonus still applies on top of the range, and explosion decay
+     * ({@code thesilverage:silver_ore_drops}): 1 by default, as iron's and gold's,
+     * since silver's power against the undead made 1-3 too easy to come by.
+     * Modelled on Mojang's own {@code createCopperOreDrops}: silk-touch still
+     * drops the ore block, the Fortune ore bonus still applies on top of the
+     * count, and explosion decay
      * is preserved. Datagen output is loader-neutral
      * ({@code data/thesilverage/loot_table/blocks/*.json}), so both NeoForge
      * and Fabric pick up the new drops identically.

@@ -14,12 +14,12 @@ import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 /**
  * {@code thesilverage:silver_ore_drops}: gives a silver ore's Raw Silver a count between the
  * {@code silver_ore_min_drops} and {@code silver_ore_max_drops} options, read as the ore is mined, so a change to them
- * takes without a reload. It stands where the ores' loot tables had a count of 1 to 3, so Fortune and explosions
- * still apply after it.
+ * takes without a reload. It stands where the ores' loot tables set a count of their own, so Fortune and
+ * explosions still apply after it. Both are 1 by default, as an iron or gold ore drops.
  */
 public final class SilverOreDrops implements LootItemFunction {
     public static final int DEFAULT_MIN = 1;
-    public static final int DEFAULT_MAX = 3;
+    public static final int DEFAULT_MAX = 1;
     public static final int MOST = 64;
 
     public static final SilverOreDrops INSTANCE = new SilverOreDrops();

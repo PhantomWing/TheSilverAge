@@ -6,6 +6,7 @@
 
 ### Changes
 - Silver Bars, Chains and Lanterns now take as long to break as iron ones
+- Silver ores now drop 1 Raw Silver instead of 1 to 3, as iron and gold ores do
 
 ### Fixes
 - Fixed the Moon Phase Detector subtitle saying "Comparator clicks"
