@@ -2,10 +2,12 @@
 
 ### Additions
 - Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
+- Added the `silver_ore_min_drops` and `silver_ore_max_drops` options, for how much Raw Silver silver ores drop
 
 ### Changes
 - Silver Bars, Chains and Lanterns now take as long to break as iron ones
 - The Silver Grappling Hook now works on NeoForge too, with Yori3o's Grappling Hooks
+- Silver ores now drop 1 Raw Silver instead of 1 to 3, as iron and gold ores do
 
 ### Fixes
 - Fixed exposed, weathered and oxidized Silver Bulbs giving as much light as unaffected ones (including waxed variants)
