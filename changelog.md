@@ -1,14 +1,17 @@
 # 1.4.1
 
+### Additions
+- Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
+
+### Changes
+- Silver Bars, Chains and Lanterns now take as long to break as iron ones
+
 ### Fixes
 - Fixed the Moon Phase Detector subtitle saying "Comparator clicks"
 - Fixed exposed, weathered and oxidized Silver Bulbs giving as much light as unaffected ones (including waxed variants)
 - Fixed Silver Nautilus Armor counting as one piece of silver armor instead of a full set against undead mobs
 - Fixed Silver Chains, Lanterns and Lightning Rods making the sounds of a block of silver
 - Fixed the Silver Spear sometimes being a plain item on Fabric with Backported Spears
-
-### Changes
-- Silver Bars, Chains and Lanterns now take as long to break as iron ones
 
 
 # 1.4.0
