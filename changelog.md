@@ -16,6 +16,7 @@
 - Fixed Silver Doors dropping nothing when broken without a pickaxe
 - Fixed silver ores, raw silver and silver gear blasting in half of iron's time in a Blast Furnace
 - Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
+- Fixed rain, snow and lightning falling through silver blocks
 
 
 # 1.4.0

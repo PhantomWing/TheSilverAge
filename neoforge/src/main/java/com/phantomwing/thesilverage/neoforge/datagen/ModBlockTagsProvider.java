@@ -368,6 +368,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.Blocks.SILVER_BLOCKS);
         tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.Blocks.SILVER_BLOCKS);
 
+        // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one, and fell
+        // through every silver block. Its stairs, slabs, walls, doors, trapdoors and rods are in it already through
+        // vanilla's tags of those shapes.
+        tag(BlockTags.BLOCKS_MOTION_NO_LEAVES).addTag(ModTags.Blocks.SILVER_BLOCKS);
+
         // Any pickaxe, as vanilla's lantern, chain and iron bars, so they stay out of SILVER_BLOCKS and its iron tool.
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.SILVER_LANTERN.get())
