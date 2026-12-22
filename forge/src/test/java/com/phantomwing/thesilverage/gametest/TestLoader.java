@@ -41,6 +41,21 @@ public final class TestLoader {
         }
     }
 
+    /** Sets a whole-number option by its id, as {@link #setBooleanSetting} does a boolean one, in memory only. */
+    public static int setIntSetting(String id, int value) {
+        try {
+            ForgeConfigSpec.IntValue option = (ForgeConfigSpec.IntValue) Configuration.class
+                    .getField(id.toUpperCase(Locale.ROOT)).get(null);
+            int was = option.get();
+            java.lang.reflect.Field cached = ForgeConfigSpec.ConfigValue.class.getDeclaredField("cachedValue");
+            cached.setAccessible(true);
+            cached.set(option, value);
+            return was;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("No option " + id, e);
+        }
+    }
+
     /**
      * A player in the test's level, who clicks blocks as a real one does. Forge 47's {@code PlayerList.placeNewPlayer}
      * reaches for the mock player's connection's channel, which it hasn't got, so it is a {@link FakePlayer}, with a

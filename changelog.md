@@ -2,9 +2,13 @@
 
 ### Additions
 - Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
+- Added the `silver_ore_min_drops` and `silver_ore_max_drops` options, for how much Raw Silver silver ores drop
 
 ### Fixes
 - Fixed the game refusing to start with Enhanced Celestials installed
+
+### Changes
+- Silver ores now drop 1 Raw Silver instead of 1 to 3, as iron and gold ores do
 
 
 # 1.4.0

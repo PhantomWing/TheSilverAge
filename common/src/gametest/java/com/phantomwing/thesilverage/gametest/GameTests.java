@@ -66,6 +66,7 @@ public final class GameTests {
             test("master_fletchers_sell_silver_arrows", SilverTradesGameTest::masterFletchersSellSilverArrows),
             test("options_guard_their_recipes", SilverRecipeConditionsGameTest::optionsGuardTheirRecipes),
             test("silver_ore_drops_raw_silver", SilverMaterialGameTest::silverOreDropsRawSilver),
+            test("silver_ore_drops_as_configured", SilverMaterialGameTest::silverOreDropsAsConfigured),
             test("silk_touch_keeps_silver_ore", SilverMaterialGameTest::silkTouchKeepsSilverOre),
             test("silver_storage_recipes_round_trip", SilverMaterialGameTest::silverStorageRecipesRoundTrip),
             test("silver_gear_smelts_into_a_nugget", SilverMaterialGameTest::silverGearSmeltsIntoANugget),

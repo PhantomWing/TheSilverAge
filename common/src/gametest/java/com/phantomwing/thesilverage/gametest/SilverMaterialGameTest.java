@@ -46,6 +46,23 @@ public final class SilverMaterialGameTest {
         helper.succeed();
     }
 
+    /** The silver_ore_min_drops and silver_ore_max_drops options set how much Raw Silver the ores drop. */
+    public static void silverOreDropsAsConfigured(GameTestHelper helper) {
+        ItemStack pickaxe = new ItemStack(Items.IRON_PICKAXE);
+        for (Block ore : List.of(ModBlocks.SILVER_ORE.get(), ModBlocks.DEEPSLATE_SILVER_ORE.get())) {
+            List<ItemStack> four = TestSettings.with("silver_ore_min_drops", 4, () -> TestSettings.with("silver_ore_max_drops", 4,
+                    () -> dropsOf(helper, ore.defaultBlockState(), pickaxe)));
+            TestCompat.assertTrue(helper, four.stream().allMatch(drop -> drop.is(ModItems.RAW_SILVER.get()))
+                            && four.stream().mapToInt(ItemStack::getCount).sum() == 4,
+                    ore + " set to drop 4 should drop 4 Raw Silver, dropped " + four);
+            List<ItemStack> none = TestSettings.with("silver_ore_min_drops", 0, () -> TestSettings.with("silver_ore_max_drops", 0,
+                    () -> dropsOf(helper, ore.defaultBlockState(), pickaxe)));
+            TestCompat.assertTrue(helper, none.stream().allMatch(ItemStack::isEmpty),
+                    ore + " set to drop 0 should drop nothing, dropped " + none);
+        }
+        helper.succeed();
+    }
+
     /** Silk Touch keeps the ores as they are. */
     public static void silkTouchKeepsSilverOre(GameTestHelper helper) {
         ItemStack pickaxe = TestCompat.silkTouchPickaxe(helper.getLevel());

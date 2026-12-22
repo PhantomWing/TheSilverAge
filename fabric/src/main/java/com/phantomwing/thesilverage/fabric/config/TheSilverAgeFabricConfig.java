@@ -3,6 +3,7 @@ package com.phantomwing.thesilverage.fabric.config;
 import com.phantomwing.thesilverage.TheSilverAge;
 import com.phantomwing.thesilverage.combat.SilverSmiteHandler;
 import com.phantomwing.thesilverage.combat.SilverThornsHandler;
+import com.phantomwing.thesilverage.loot.SilverOreDrops;
 import com.phantomwing.thesilverage.network.ModNetworking;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.ConfigData;
@@ -43,6 +44,11 @@ public class TheSilverAgeFabricConfig implements ConfigData {
 
     public static final String GENERATE_SILVER_ORE_ID = "generate_silver_ore";
     public boolean generate_silver_ore = true;
+
+    // How much Raw Silver a silver ore drops before Fortune, read by its loot table (thesilverage:silver_ore_drops).
+    public int silver_ore_min_drops = SilverOreDrops.DEFAULT_MIN;
+
+    public int silver_ore_max_drops = SilverOreDrops.DEFAULT_MAX;
 
     public static final String ENABLE_VILLAGER_TRADES_ID = "enable_villager_trades";
     public boolean enable_villager_trades = true;
@@ -101,6 +107,16 @@ public class TheSilverAgeFabricConfig implements ConfigData {
         silver_smite_damage = smiteDamage();
         silver_arrow_smite_damage = arrowSmiteDamage();
         silver_thorns_chance = thornsChance();
+        silver_ore_min_drops = oreMinDrops();
+        silver_ore_max_drops = oreMaxDrops();
+    }
+
+    public int oreMinDrops() {
+        return Math.clamp(silver_ore_min_drops, 0, SilverOreDrops.MOST);
+    }
+
+    public int oreMaxDrops() {
+        return Math.clamp(silver_ore_max_drops, 0, SilverOreDrops.MOST);
     }
 
     // Read through these rather than the fields: Mod Menu's screen saves without validating, and a NaN in the file

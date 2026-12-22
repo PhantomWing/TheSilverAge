@@ -2,6 +2,7 @@ package com.phantomwing.thesilverage.forge;
 
 import com.phantomwing.thesilverage.TheSilverAge;
 import com.phantomwing.thesilverage.combat.SilverSmiteHandler;
+import com.phantomwing.thesilverage.loot.SilverOreDrops;
 import com.phantomwing.thesilverage.recipe.RecipeOverride;
 import net.minecraftforge.common.ForgeConfigSpec;
 
@@ -27,6 +28,12 @@ public class Configuration {
     // Silver ore in newly generated chunks, read by the ore's placement (thesilverage:config_boolean).
     public static final String GENERATE_SILVER_ORE_ID = "generate_silver_ore";
     public static ForgeConfigSpec.BooleanValue GENERATE_SILVER_ORE;
+
+    // How much Raw Silver a silver ore drops before Fortune, read by its loot table (thesilverage:silver_ore_drops).
+    public static final String SILVER_ORE_MIN_DROPS_ID = "silver_ore_min_drops";
+    public static ForgeConfigSpec.IntValue SILVER_ORE_MIN_DROPS;
+    public static final String SILVER_ORE_MAX_DROPS_ID = "silver_ore_max_drops";
+    public static ForgeConfigSpec.IntValue SILVER_ORE_MAX_DROPS;
 
     // Off turns off everything silver does to the undead, whatever the options after it say.
     public static final String SILVER_AFFECTS_UNDEAD_ID = "silver_affects_undead";
@@ -136,6 +143,8 @@ public class Configuration {
         ENABLE_WANDERING_TRADER_TRADES = COMMON_BUILDER.define(ENABLE_WANDERING_TRADER_TRADES_ID, true);
         GENERATE_STRUCTURE_LOOT = COMMON_BUILDER.define(GENERATE_STRUCTURE_LOOT_ID, true);
         GENERATE_SILVER_ORE = COMMON_BUILDER.define(GENERATE_SILVER_ORE_ID, true);
+        SILVER_ORE_MIN_DROPS = COMMON_BUILDER.defineInRange(SILVER_ORE_MIN_DROPS_ID, SilverOreDrops.DEFAULT_MIN, 0, SilverOreDrops.MOST);
+        SILVER_ORE_MAX_DROPS = COMMON_BUILDER.defineInRange(SILVER_ORE_MAX_DROPS_ID, SilverOreDrops.DEFAULT_MAX, 0, SilverOreDrops.MOST);
         SILVER_AFFECTS_UNDEAD = COMMON_BUILDER.define(SILVER_AFFECTS_UNDEAD_ID, true);
         ENABLE_SILVER_SMITE = COMMON_BUILDER.define(ENABLE_SILVER_SMITE_ID, true);
         SILVER_SMITE_DAMAGE = COMMON_BUILDER.defineInRange(SILVER_SMITE_DAMAGE_ID, 1.0, 0.0, SilverSmiteHandler.MAX_BONUS_DAMAGE);

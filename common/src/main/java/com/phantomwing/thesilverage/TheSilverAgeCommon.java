@@ -9,6 +9,7 @@ import com.phantomwing.thesilverage.block.SilverWeatheringSpec;
 import com.phantomwing.thesilverage.combat.SilverSmiteHandler;
 import com.phantomwing.thesilverage.entity.ModEntityTypes;
 import com.phantomwing.thesilverage.item.ModItems;
+import com.phantomwing.thesilverage.loot.SilverOreDrops;
 import com.phantomwing.thesilverage.network.ModNetworking;
 import com.phantomwing.thesilverage.platform.CommonPlatform;
 import com.phantomwing.thesilverage.platform.WeatheringPlatform;
@@ -51,6 +52,7 @@ public final class TheSilverAgeCommon {
         ModEntityTypes.register();
         ModParticles.register();
         ModSounds.register();
+        SilverOreDrops.register();
         ModCreativeModeTab.register();
         VanillaTabs.register();
         ModArmorMaterials.register();

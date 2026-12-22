@@ -29,6 +29,19 @@ public final class TestLoader {
         }
     }
 
+    /** Sets a whole-number option by its id, as {@link #setBooleanSetting} does a boolean one. */
+    public static int setIntSetting(String id, int value) {
+        try {
+            var field = TheSilverAgeFabricConfig.class.getField(id);
+            TheSilverAgeFabricConfig config = TheSilverAgeFabricConfig.get();
+            int was = field.getInt(config);
+            field.setInt(config, value);
+            return was;
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalArgumentException("No option " + id, e);
+        }
+    }
+
     /** A player in the test's level, who clicks blocks as a real one does. Vanilla's mock player, on Fabric. */
     public static ServerPlayer mockServerPlayer(GameTestHelper helper) {
         return helper.makeMockServerPlayerInLevel();
