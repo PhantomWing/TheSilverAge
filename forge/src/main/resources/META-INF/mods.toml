@@ -39,10 +39,12 @@ side = "BOTH"
 
 # Optional: when Enhanced Celestials is present the Moon Dial names the active
 # lunar event (Blood Moon, ...) above the vanilla phase and tints its moon to match.
+# Its 1.20.1 builds put the Minecraft version first (1.20.1-5.0.3.2), which a plain
+# [5.0,) reads as older than 5.0, refusing every one of them.
 [[dependencies.thesilverage]]
 modId = "enhancedcelestials"
 mandatory = false
-versionRange = "[5.0,)"
+versionRange = "[1.20.1-5.0,)"
 ordering = "AFTER"
 side = "BOTH"
 

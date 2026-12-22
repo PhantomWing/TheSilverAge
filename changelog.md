@@ -1,3 +1,9 @@
+# 1.4.1
+
+### Fixes
+- Fixed the game refusing to start with Enhanced Celestials installed
+
+
 # 1.4.0
 ### Additions
 - Added Fabric support (the mod now runs on both Forge and Fabric)
