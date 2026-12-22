@@ -1,5 +1,11 @@
 # 1.4.1
 
+### Additions
+- Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
+
+### Changes
+- Silver Bars, Chains and Lanterns now take as long to break as iron ones
+
 ### Fixes
 - Fixed exposed, weathered and oxidized Silver Bulbs giving as much light as unaffected ones (including waxed variants)
 - Fixed Silver Chains, Lanterns and Lightning Rods making the sounds of a block of silver
@@ -7,9 +13,6 @@
 - Fixed Silver Lanterns dropping nothing when broken without a pickaxe
 - Fixed Silver Doors dropping nothing when broken without a pickaxe
 - Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
-
-### Changes
-- Silver Bars, Chains and Lanterns now take as long to break as iron ones
 
 
 # 1.4.0
