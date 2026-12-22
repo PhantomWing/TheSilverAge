@@ -82,7 +82,7 @@ public final class VanillaTabs {
         add(CreativeModeTabs.INGREDIENTS, Items.GOLD_NUGGET, List.of("silver_nugget"));
         add(CreativeModeTabs.INGREDIENTS, Items.GOLD_INGOT, List.of("silver_ingot"));
 
-        // Create lists its sheets in its own tab, not vanilla's.
+        // Create lists its sheets in its own tab, not vanilla's; Create Fly, on Fabric, has the same tab.
         add(CREATE_TAB, List.of(modItem("create", "golden_sheet")), List.of("silver_sheet"));
     }
 

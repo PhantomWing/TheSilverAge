@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_raw_silver": {
+    "has_crushed_raw_silver": {
       "conditions": {
         "items": [
           {
-            "items": "thesilverage:raw_silver"
+            "items": "create:crushed_raw_silver"
           }
         ]
       },
@@ -13,22 +13,28 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "#thesilverage:unlocks/silver_ingot_from_crushed_raw_silver"
+        "recipes": "thesilverage:silver_ingot_from_crushed_raw_silver_smelting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    }
+  ],
   "requirements": [
     [
       "has_the_recipe",
-      "has_raw_silver"
+      "has_crushed_raw_silver"
     ]
   ],
   "rewards": {
     "recipes": [
-      "thesilverage:silver_ingot_from_crushed_raw_silver_smelting",
-      "thesilverage:silver_ingot_from_crushed_raw_silver_blasting"
+      "thesilverage:silver_ingot_from_crushed_raw_silver_smelting"
     ]
-  },
-  "sends_telemetry_event": true
+  }
 }

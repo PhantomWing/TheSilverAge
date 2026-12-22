@@ -91,7 +91,6 @@ public class ModTags {
         public static final TagKey<Recipe<?>> UNLOCKS_COMPARATOR = tag("unlocks/comparator");
         public static final TagKey<Recipe<?>> UNLOCKS_REPEATER = tag("unlocks/repeater");
         public static final TagKey<Recipe<?>> UNLOCKS_GLISTERING_MELON_SLICE = tag("unlocks/glistering_melon_slice");
-        public static final TagKey<Recipe<?>> UNLOCKS_SILVER_FROM_CRUSHED = tag("unlocks/silver_ingot_from_crushed_raw_silver");
 
         private static TagKey<Recipe<?>> tag(String name) {
             return TagKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(TheSilverAge.MOD_ID, name));

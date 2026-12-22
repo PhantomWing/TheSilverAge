@@ -13,10 +13,18 @@ def runningGameTest = gradle.startParameter.taskNames.any { it.toLowerCase().con
 
 // Which optional mods the dev runs load, one switch each (gradle.properties).
 //   ./gradlew :fabric:runClient -Penable_farmers_delight=false
+// Create Fly isn't in the portal's server scenarios, its server (an init script named *.server.gradle) or the client
+// that joins it (quick play into a server): with Create Fly a dev server's /reload holds its thread over 30 seconds on a
+// busy machine, and the client times out. The scenarios test the recipe overrides' textures, which Create Fly has
+// nothing to do with.
+def playingOnServer = gradle.startParameter.initScripts.any {
+    it.name.endsWith('.server.gradle') || (it.name.endsWith('.gradle') && it.isFile() && it.text.contains('--quickPlayMultiplayer'))
+}
 def enabled = { String name -> (project.findProperty(name) ?: rootProject.property(name)).toString().toBoolean() }
 def loadJei = enabled('enable_jei')
 def loadFarmersDelight = enabled('enable_farmers_delight')
 def loadHooks = enabled('enable_grappling_hooks')
+def loadCreateFly = !playingOnServer && enabled('enable_create_fly')
 
 loom {
     accessWidenerPath = project(':common').loom.accessWidenerPath
@@ -51,6 +59,11 @@ loom {
 // Test-only source set for game tests, kept out of `main` so nothing in it ships. The tests are
 // common/src/gametest, shared with NeoForge; only the registration is Fabric's own.
 sourceSets {
+    // Datagen's Fabric-only output: the Create Fly recipes (neoforge/.../datagen/CreateFlyRecipeProvider), in Create
+    // Fly's own format. Only this jar carries it: shadowJar is built from this source set's jar.
+    main {
+        resources.srcDir file('src/generated/resources')
+    }
     test {
         java.srcDir project(':common').file('src/gametest/java')
         resources.srcDir project(':common').file('src/gametest/resources')
@@ -82,9 +95,15 @@ dependencies {
     shadowCommon(project(path: ':common', configuration: 'transformProductionFabric')) { transitive false }
 
     // JEI — recipe viewer, dev-runtime only; its info pages' plugin is in common (compat/jei). Not on the game-test
-    // run, where it has nothing to show.
-    if (loadJei && !runningGameTest) {
+    // run, where it has nothing to show, nor beside Create Fly: JEI resets the key mappings as it starts, Create Fly's
+    // KeyMappingMixin registers Ponder's key inside that reset, and the client died with a
+    // ConcurrentModificationException in KeyMapping.resetMapping now and then (The Lead Age's 26.3 line). REI shows the
+    // recipes there instead, Create Fly's through its own plugin; -Penable_create_fly=false brings the info pages back.
+    if (loadJei && !runningGameTest && !loadCreateFly) {
         localRuntime("mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}")
+    }
+    if (loadCreateFly && !runningGameTest) {
+        localRuntime("maven.modrinth:rei:${rootProject.rei_fabric_version}")
     }
     // Farmer's Delight Refabricated, for the Silver Knife: its KnifeItem, which SilverKnifeItem extends, and its
     // creative tab. Compiled against always; the knife is a plain item where it isn't installed.
@@ -96,6 +115,12 @@ dependencies {
     if (loadHooks && !runningGameTest) {
         localRuntime("maven.modrinth:yori3os-grappling-hooks:${rootProject.grappling_hooks_fabric_version}")
         localRuntime("maven.modrinth:yacl:${rootProject.yacl_fabric_version}")
+    }
+
+    // Create Fly, the Fabric port of Create: never compiled against. Its recipes are ours, written by NeoForge's datagen
+    // into src/generated/resources (see sourceSets above). The game tests load it too, and read its recipes back.
+    if (loadCreateFly) {
+        localRuntime("maven.modrinth:create-fly:${rootProject.create_fly_version}")
     }
 
     // Cloth Config — compiled + shipped; backs the Fabric AutoConfig config. fabric-api excluded to avoid a transitive downgrade.

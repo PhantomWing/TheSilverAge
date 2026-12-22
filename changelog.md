@@ -3,6 +3,9 @@
 ### Additions
 - Added Brazilian Portuguese translations (thank you Brun333rp and McThaWeb!)
 - Added the `silver_ore_min_drops` and `silver_ore_max_drops` options, for how much Raw Silver silver ores drop
+- Added compatibility with Create Fly on Fabric
+  - Spout oxidizing, Deployer waxing and scraping, pressing Silver Sheets and crushing and washing Raw Silver work as with Create
+  - The Spout oxidizing silver blocks with water can be turned off with `enable_create_spout_oxidation`
 
 ### Changes
 - Silver Bars, Chains and Lanterns now take as long to break as iron ones

@@ -82,10 +82,6 @@ public class ModAdvancementProvider extends AdvancementSubProvider {
                 vanillaRecipe("repeater"), vanillaRecipe("repeater_fallback"));
         recipeUnlock("minecraft:recipes/brewing/glistering_melon_slice", ModTags.Recipes.UNLOCKS_GLISTERING_MELON_SLICE, Items.MELON_SLICE,
                 vanillaRecipe("glistering_melon_slice"), vanillaRecipe("glistering_melon_slice_fallback"));
-        recipeUnlock(TheSilverAge.MOD_ID + ":recipes/silver_ingot_from_crushed_raw_silver", ModTags.Recipes.UNLOCKS_SILVER_FROM_CRUSHED,
-                ModItems.RAW_SILVER.get(),
-                ownRecipe("silver_ingot_from_crushed_raw_silver_smelting"),
-                ownRecipe("silver_ingot_from_crushed_raw_silver_blasting"));
 
         // Silver against the undead, each loading only while its config option is on, so none is left that nothing
         // can grant. From 1.21.2 an entity predicate takes the entity types' lookup.
@@ -145,10 +141,6 @@ public class ModAdvancementProvider extends AdvancementSubProvider {
 
     private static ResourceKey<Recipe<?>> vanillaRecipe(String path) {
         return ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace(path));
-    }
-
-    private static ResourceKey<Recipe<?>> ownRecipe(String path) {
-        return ResourceKey.create(Registries.RECIPE, TheSilverAge.resourceLocation(path));
     }
 
     public static MutableComponent getAdvancementTitle(String key) {

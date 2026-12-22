@@ -1,6 +1,5 @@
 package com.phantomwing.thesilverage.neoforge.datagen;
 
-import com.phantomwing.thesilverage.TheSilverAge;
 import com.phantomwing.thesilverage.tags.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -42,17 +41,9 @@ public class ModRecipeTagsProvider extends TagsProvider<Recipe<?>> {
         this.tag(ModTags.Recipes.UNLOCKS_GLISTERING_MELON_SLICE)
                 .addOptional(vanilla("glistering_melon_slice"))
                 .addOptional(vanilla("glistering_melon_slice_fallback"));
-        // Create-gated: absent entirely when Create is not installed.
-        this.tag(ModTags.Recipes.UNLOCKS_SILVER_FROM_CRUSHED)
-                .addOptional(own("silver_ingot_from_crushed_raw_silver_smelting"))
-                .addOptional(own("silver_ingot_from_crushed_raw_silver_blasting"));
     }
 
     private static ResourceKey<Recipe<?>> vanilla(String path) {
         return ResourceKey.create(Registries.RECIPE, Identifier.withDefaultNamespace(path));
-    }
-
-    private static ResourceKey<Recipe<?>> own(String path) {
-        return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(TheSilverAge.MOD_ID, path));
     }
 }

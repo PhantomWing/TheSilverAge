@@ -14,6 +14,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.PackGenerator;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -49,6 +50,9 @@ public class DataGenerators {
                         List.of(ModAdvancementProvider::new))),
                 Set.of(TheSilverAge.MOD_ID, "minecraft"));
 
+        // Writes its JSON by hand into the Fabric jar's own folder, so it stays a plain provider beside the registries.
+        event.addProvider(new CreateFlyRecipeProvider(fabricOutput()));
+
         event.addProvider(new ModDataMapProvider(output, lookupProvider));
 
         event.addProvider(new ModModelProvider(output));
@@ -68,5 +72,14 @@ public class DataGenerators {
 
         // MUST be registered LAST: mirrors every neoforge:conditions into fabric:load_conditions.
         event.addProvider(new FabricConditionsProvider(output));
+    }
+
+    /** Where what the Fabric jar alone carries goes, which the data run names: {@code fabric/src/generated/resources}. */
+    private static PackOutput fabricOutput() {
+        String folder = System.getProperty("thesilverage.datagen.fabricOutput");
+        if (folder == null) {
+            throw new IllegalStateException("The data run names no thesilverage.datagen.fabricOutput (neoforge/build.gradle)");
+        }
+        return new PackOutput(Path.of(folder));
     }
 }
