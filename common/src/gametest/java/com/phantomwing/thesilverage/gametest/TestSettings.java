@@ -19,4 +19,14 @@ public final class TestSettings {
             TestLoader.setBooleanSetting(id, was);
         }
     }
+
+    /** What {@code body} gives back with whole-number option {@code id} set to {@code value}. */
+    public static <T> T with(String id, int value, Supplier<T> body) {
+        int was = TestLoader.setIntSetting(id, value);
+        try {
+            return body.get();
+        } finally {
+            TestLoader.setIntSetting(id, was);
+        }
+    }
 }
