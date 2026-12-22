@@ -73,11 +73,6 @@ public final class CommonConfig {
         return overrideVanillaRecipes() && booleanSetting(override.settingId());
     }
 
-    /**
-     * Master switch for everything silver does to the undead: with it off, {@link #silverSmite()},
-     * {@link #silverThorns()}, {@link #silverFloorDamage()} and {@link #undeadAvoidSilverLight()} are all off, whatever
-     * their own options say.
-     */
     /** The fewest Raw Silver a silver ore drops before Fortune, 0 to {@link com.phantomwing.thesilverage.loot.SilverOreDrops#MOST}. */
     @ExpectPlatform
     public static int silverOreMinDrops() {
@@ -90,6 +85,11 @@ public final class CommonConfig {
         throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
     }
 
+    /**
+     * Master switch for everything silver does to the undead: with it off, {@link #silverSmite()},
+     * {@link #silverThorns()}, {@link #silverFloorDamage()} and {@link #undeadAvoidSilverLight()} are all off, whatever
+     * their own options say.
+     */
     @ExpectPlatform
     public static boolean silverAffectsUndead() {
         throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
